@@ -98,6 +98,11 @@ Route::prefix('inventori')->group(function () {
     Route::get('/excel', [InventoriController::class, 'exportExcel']);
 });
 
+// 11. Pengaturan Routing Grup untuk GIT (Praktik 2 Pertemuan 18)
+Route::get('/tentang', function () {
+    return "Portal Akademik Versi 1.1";
+});
+
 Route::get('/', function () {
     return view('welcome');
 });
