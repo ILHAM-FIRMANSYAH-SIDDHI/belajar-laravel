@@ -108,6 +108,12 @@ Route::get('/profil', function () {
     return "Halaman Profil Mahasiswa";
 });
 
+// 13. Pengaturan Routing Grup untuk 
+// Alur kerja GIT pada proyek belajar-laravel (Proyek Mini Terpadu Pertemuan 18)
+Route::get('/kontak', function () {
+    return view('kontak');
+});
+
 Route::get('/', function () {
     return view('welcome');
 });
