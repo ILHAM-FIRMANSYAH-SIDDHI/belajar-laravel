@@ -103,6 +103,11 @@ Route::get('/tentang', function () {
     return "Portal Akademik Versi 1.1";
 });
 
+// 12. Pengaturan Routing Grup untuk GIT (Praktik 3 Pertemuan 18)
+Route::get('/profil', function () {
+    return "Halaman Profil Mahasiswa";
+});
+
 Route::get('/', function () {
     return view('welcome');
 });
