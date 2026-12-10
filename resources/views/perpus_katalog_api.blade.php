@@ -163,6 +163,41 @@
         }
 
         // 1. Fungsi GET /api/buku
+        // async function muatDataBuku() {
+        //     try {
+        //         const res = await fetch(API_URL, {
+        //             headers: {
+        //                 'Accept': 'application/json'
+        //             }
+        //         });
+        //         const json = await res.json();
+        //         const tbody = document.getElementById('tabelBodyApi');
+        //         tbody.innerHTML = '';
+
+        //         if (!json.data || json.data.length === 0) {
+        //             tbody.innerHTML = '<tr><td colspan="5">Belum ada data buku di dalam API.</td></tr>';
+        //             return;
+        //         }
+
+        //         json.data.forEach(buku => {
+        //             tbody.innerHTML += `
+        //         <tr>
+        //             <td>${buku.kode_buku}</td>
+        //             <td>${buku.judul_buku}</td>
+        //             <td>${buku.penulis}</td>
+        //             <td>${buku.stok}</td>
+        //             <td>
+        //                 <button class="btn-hapus" onclick="hapusBuku(${buku.id})">Hapus (DELETE)</button>
+        //             </td>
+        //         </tr>
+        //     `;
+        //         });
+        //     } catch (err) {
+        //         console.error(err);
+        //     }
+        // }
+
+        // 1. Fungsi GET /api/buku (Aman dari DOM XSS dengan textContent)
         async function muatDataBuku() {
             try {
                 const res = await fetch(API_URL, {
@@ -175,22 +210,45 @@
                 tbody.innerHTML = '';
 
                 if (!json.data || json.data.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="5">Belum ada data buku di dalam API.</td></tr>';
+                    const trKosong = document.createElement('tr');
+                    const tdKosong = document.createElement('td');
+                    tdKosong.colSpan = 5;
+                    tdKosong.textContent = 'Belum ada data buku di dalam API.';
+                    trKosong.appendChild(tdKosong);
+                    tbody.appendChild(trKosong);
                     return;
                 }
 
                 json.data.forEach(buku => {
-                    tbody.innerHTML += `
-                <tr>
-                    <td>${buku.kode_buku}</td>
-                    <td>${buku.judul_buku}</td>
-                    <td>${buku.penulis}</td>
-                    <td>${buku.stok}</td>
-                    <td>
-                        <button class="btn-hapus" onclick="hapusBuku(${buku.id})">Hapus (DELETE)</button>
-                    </td>
-                </tr>
-            `;
+                    const tr = document.createElement('tr');
+
+                    const tdKode = document.createElement('td');
+                    tdKode.textContent = buku.kode_buku;
+
+                    const tdJudul = document.createElement('td');
+                    tdJudul.textContent = buku.judul_buku;
+
+                    const tdPenulis = document.createElement('td');
+                    tdPenulis.textContent = buku.penulis;
+
+                    const tdStok = document.createElement('td');
+                    tdStok.textContent = buku.stok;
+
+                    const tdAksi = document.createElement('td');
+                    const btnHapus = document.createElement('button');
+                    btnHapus.className = 'btn-hapus';
+                    btnHapus.type = 'button';
+                    btnHapus.textContent = 'Hapus (DELETE)';
+                    btnHapus.addEventListener('click', () => hapusBuku(buku.id));
+                    tdAksi.appendChild(btnHapus);
+
+                    tr.appendChild(tdKode);
+                    tr.appendChild(tdJudul);
+                    tr.appendChild(tdPenulis);
+                    tr.appendChild(tdStok);
+                    tr.appendChild(tdAksi);
+
+                    tbody.appendChild(tr);
                 });
             } catch (err) {
                 console.error(err);

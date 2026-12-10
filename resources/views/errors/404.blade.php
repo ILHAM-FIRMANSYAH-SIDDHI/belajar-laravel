@@ -73,10 +73,10 @@
         @endif
         
         <!-- kalkulator (Latihan pert.16) [shortcut: CTRL + /] -->
-        <a href="{{ url('/uji-nilai') }}" class="btn">&laquo; Kembali ke Halaman Kalkulator Nilai</a>
+        <!-- <a href="{{ url('/uji-nilai') }}" class="btn">&laquo; Kembali ke Halaman Kalkulator Nilai</a> -->
         
         <!-- katalog buku (Tugas pert.16 diambil dri proyek Tugas pert.15) -->
-        <!-- <a href="{{ url('/perpus/katalog-api') }}" class="btn">&laquo; Kembali ke Katalog Buku</a> -->
+        <a href="{{ url('/perpus/katalog-api') }}" class="btn">&laquo; Kembali ke Katalog Buku</a>
     </div>
 </body>
 

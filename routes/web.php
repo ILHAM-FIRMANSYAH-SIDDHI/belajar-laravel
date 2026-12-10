@@ -11,6 +11,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PerpusAuthController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\InventoriController;
+use App\Http\Controllers\KeamananController;
 
 // 2. Route untuk Mahasiswa Controller
 Route::get('/controller/mahasiswa', [MahasiswaController::class, 'index']);
@@ -112,6 +113,12 @@ Route::get('/profil', function () {
 // Alur kerja GIT pada proyek belajar-laravel (Proyek Mini Terpadu Pertemuan 18)
 Route::get('/kontak', function () {
     return view('kontak');
+});
+
+// 14. Pengaturan Routing Grup untuk Laboratorium Uji Keamanan Web (Latihan Pertemuan 19)
+Route::prefix('lab-keamanan')->group(function () {
+    Route::get('/', [KeamananController::class, 'index']);
+    Route::post('/komentar', [KeamananController::class, 'simpanKomentar']);
 });
 
 Route::get('/', function () {
